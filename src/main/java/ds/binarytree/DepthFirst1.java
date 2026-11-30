@@ -1,6 +1,5 @@
 package ds.binarytree;
 
-import java.sql.Array;
 import java.util.*;
 
 /**
@@ -12,9 +11,9 @@ import java.util.*;
  *
  * Logic: Use stack to simulate recursion. Push right child first, then left (so left is processed first).
  */
-public class DepthFirstStack1 {
+public class DepthFirst1 {
 
-    public static  List<String>  depthFirstValues(Node<String> root){
+    public static  List<String>  depthFirstValuesUsingStack(Node<String> root){
        List<String> values = new ArrayList<>();
        if(root == null ){  // Edge case: empty tree
            return values;
