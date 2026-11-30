@@ -39,6 +39,21 @@ public class DepthFirstStack1 {
         return  values;
     }
 
+    public static List<String> depthFirstValuesUsingRecursion(Node<String> root){
+       List<String> values = new ArrayList<>();
+        if(root == null) return values; // Base case: empty subtree
+
+        // Recursively traverse left and right subtrees first (pre-order: root, left, right)
+        List<String> leftValues = depthFirstValuesUsingRecursion(root.left);
+        List<String> rightValues = depthFirstValuesUsingRecursion(root.right);
+        
+        // Add current node value, then combine results from subtrees
+        values.add(root.val); // Process current node
+        values.addAll(leftValues); // Append all values from left subtree
+        values.addAll(rightValues); // Append all values from right subtree
+        return values;
+    }
+
     public static void main(String[] args) {
         Node<String> a = new Node<>("a");
         Node<String> b = new Node<>("b");
@@ -53,7 +68,8 @@ public class DepthFirstStack1 {
         b.right = e;
         c.right = f;
 
-        System.out.println(depthFirstValues(a)); // [a, b, d, e, c, f]
+//        System.out.println(depthFirstValues(a)); // [a, b, d, e, c, f]
+        System.out.println(depthFirstValuesUsingRecursion(a)); // [a, b, d, e, c, f]
 
     }
 
